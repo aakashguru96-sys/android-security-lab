@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android Security Lab</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  padding: 22px;
+}
+.card {
+  background: #202d40;
+  padding: 18px;
+  margin: 15px 0;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+button {
+  background: #2878ed;
+  color: white;
+  border: 0;
+  padding: 14px;
+  border-radius: 8px;
+  width: 100%;
+  font-size: 16px;
+}
+</style>
+</head>
+<body>
+
+<h2>Android Security Lab</h2>
+<p>Personal device security experiment</p>
+
+<div class="card">
+<h3>Browser information</h3>
+<p id="browser"></p>
+<p id="language"></p>
+<p id="screen"></p>
+<p id="platform"></p>
+</div>
+
+<div class="card">
+<h3>Location test</h3>
+<p id="location">GPS has not been tested.</p>
+<button onclick="getLocation()">
+Test GPS permission
+</button>
+</div>
+
+<script>
+document.getElementById("browser").textContent =
+"Browser: " + navigator.userAgent;
+
+document.getElementById("language").textContent =
+"Language: " + navigator.language;
+
+document.getElementById("screen").textContent =
+"Screen: " + screen.width + " x " + screen.height;
+
+document.getElementById("platform").textContent =
+"Platform: " + navigator.platform;
+
+function getLocation() {
+  const output = document.getElementById("location");
+
+  if (!navigator.geolocation) {
+    output.textContent = "GPS API unavailable.";
+    return;
+  }
+
+  output.textContent = "Waiting for location permission...";
+
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      output.textContent =
+        "Latitude: " + position.coords.latitude +
+        "\nLongitude: " + position.coords.longitude;
+    },
+    error => {
+      output.textContent = "Location unavailable: " + error.message;
+    }
+  );
+}
+</script>
+
+</body>
+</html>
